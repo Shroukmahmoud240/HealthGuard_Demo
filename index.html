@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthGuard – AI Family Health Twin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="app-header">
+    <h1>🏥 HealthGuard</h1>
+    <p>AI Family Health Twin Network</p>
+  </div>
+
+  <!-- Add Member -->
+  <div class="card">
+    <h2>➕ Add Family Member</h2>
+    <div class="form-grid">
+      <div>
+        <label>Name</label>
+        <input type="text" id="name" placeholder="e.g. Ahmed">
+      </div>
+      <div>
+        <label>Age</label>
+        <input type="number" id="age" placeholder="e.g. 45" min="1" max="120">
+      </div>
+      <div>
+        <label>Role</label>
+        <select id="role">
+          <option>Father</option>
+          <option>Mother</option>
+          <option>Son</option>
+          <option>Daughter</option>
+          <option>Grandfather</option>
+          <option>Grandmother</option>
+        </select>
+      </div>
+      <div>
+        <label>Activity Level</label>
+        <select id="activity">
+          <option value="high">High Activity</option>
+          <option value="medium">Medium Activity</option>
+          <option value="low">Low Activity</option>
+        </select>
+      </div>
+      <div>
+        <label>Diabetes</label>
+        <select id="diabetes">
+          <option value="no">No Diabetes</option>
+          <option value="yes">Has Diabetes</option>
+        </select>
+      </div>
+      <div>
+        <label>Blood Pressure</label>
+        <select id="pressure">
+          <option value="no">Normal</option>
+          <option value="high">High Blood Pressure</option>
+          <option value="low">Low Blood Pressure</option>
+        </select>
+      </div>
+      <div>
+        <label>Heart Disease</label>
+        <select id="heart">
+          <option value="no">No Heart Disease</option>
+          <option value="yes">Has Heart Disease</option>
+        </select>
+      </div>
+      <div>
+        <label>Smoking</label>
+        <select id="smoking">
+          <option value="no">Non-Smoker</option>
+          <option value="yes">Smoker</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-full" id="addBtn">Add Member</button>
+  </div>
+
+  <!-- Family Members -->
+  <div class="card">
+    <h2>👨‍👩‍👧‍👦 Family Members</h2>
+    <ul id="familyList">
+      <li class="empty-state" style="background:none;border:none;cursor:default;pointer-events:none">
+        No members added yet. Start by adding a family member above.
+      </li>
+    </ul>
+    <button class="btn btn-accent btn-full" id="analyzeBtn">🔍 Analyze Family Health Twin</button>
+  </div>
+
+  <!-- Results -->
+  <div id="results" class="hidden">
+
+    <!-- Analysis Tabs -->
+    <div class="card">
+      <h2>🤖 AI Family Analysis</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview">📊 Overview</button>
+        <button class="tab-btn" data-tab="recommendations">📋 Recommendations</button>
+        <button class="tab-btn" data-tab="alerts">🚨 Alerts</button>
+      </div>
+
+      <!-- Overview Tab -->
+      <div class="tab-panel active" id="tab-overview">
+        <div id="patternsContainer"></div>
+        <div class="score-wrap">
+          <div class="score-label">
+            <span>Family Health Score</span>
+            <span id="scoreNum">–</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="scoreBarFill" style="width:0%"></div>
+          </div>
+        </div>
+        <button class="btn btn-accent btn-full" id="improveBtn">⬆ Simulate Following Recommendations</button>
+      </div>
+
+      <!-- Recommendations Tab -->
+      <div class="tab-panel" id="tab-recommendations">
+        <div id="recsContainer"></div>
+      </div>
+
+      <!-- Alerts Tab -->
+      <div class="tab-panel" id="tab-alerts">
+        <div id="alertsContainer"></div>
+      </div>
+    </div>
+
+    <!-- Future Prediction -->
+    <div class="card">
+      <h2>🔮 Future Risk Prediction</h2>
+      <div id="predictContent">
+        <p style="color:var(--text-muted);font-size:.9rem">Click the button to simulate what happens after following all recommendations.</p>
+      </div>
+      <button class="btn btn-primary btn-full" id="predictBtn">▶ Simulate Healthy Lifestyle</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Member Modal -->
+<div id="memberModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
